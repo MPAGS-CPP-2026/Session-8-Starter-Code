@@ -64,6 +64,10 @@ Available options:
 
   -o FILE          Write processed text to FILE
                    Stdout will be used if not supplied
+
+  --encrypt        Will use the cipher to encrypt the input text (default behaviour)
+
+  --decrypt        Will use the cipher to decrypt the input text
 ```
 
 If no input file is supplied, `mpags-cipher` will wait for user input
