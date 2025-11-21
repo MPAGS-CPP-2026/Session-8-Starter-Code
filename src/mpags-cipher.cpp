@@ -1,4 +1,5 @@
 #include "ProcessCommandLine.hpp"
+#include "RunCaesarCipher.hpp"
 #include "TransformChar.hpp"
 
 #include <cctype>
@@ -58,7 +59,7 @@ int main(int argc, char* argv[])
     // Like help, requires no further action,
     // so return from main with zero to indicate success
     if (versionRequested) {
-        std::cout << "0.1.0" << std::endl;
+        std::cout << "0.2.0" << std::endl;
         return 0;
     }
 
@@ -89,7 +90,37 @@ int main(int argc, char* argv[])
         }
     }
 
-    // Output the transliterated text to stdout/file
+    // We have the key as a string, but the Caesar cipher needs an unsigned long, so we first need to convert it
+    // We default to having a key of 0, i.e. no encryption, if no key was provided on the command line
+    std::size_t caesarKey{0};
+    if (!cipherKey.empty()) {
+        // Before doing the conversion we should check that the string contains a
+        // valid positive integer.
+        // Here we do that by looping through each character and checking that it
+        // is a digit. What is rather hard to check is whether the number is too
+        // large to be represented by an unsigned long, so we've omitted that for
+        // the time being.
+        // (Since the conversion function std::stoul will throw an exception if the
+        // string does not represent a valid unsigned long, we could check for and
+        // handled that instead but we only cover exceptions very briefly on the
+        // final day of this course - they are a very complex area of C++ that
+        // could take an entire course on their own!)
+        for (const auto& elem : cipherKey) {
+            if (!std::isdigit(elem)) {
+                std::cerr
+                    << "[error] cipher key must be an unsigned long integer for Caesar cipher,\n"
+                    << "        the supplied key (" << cipherKey
+                    << ") could not be successfully converted" << std::endl;
+                return 1;
+            }
+        }
+        caesarKey = std::stoul(cipherKey);
+    }
+
+    // Run the Caesar cipher (using the specified key and encrypt/decrypt flag) on the input text
+    std::string outputText{runCaesarCipher(inputText, caesarKey, encrypt)};
+
+    // Output the encrypted/decrypted text to stdout/file
     if (!outputFile.empty()) {
         // Open the file and check that we can write to it
         std::ofstream outputStream{outputFile};
@@ -99,12 +130,12 @@ int main(int argc, char* argv[])
             return 1;
         }
 
-        // Print the transliterated text to the file
-        outputStream << inputText << std::endl;
+        // Print the encrypted/decrypted text to the file
+        outputStream << outputText << std::endl;
 
     } else {
-        // Print the transliterated text to the screen
-        std::cout << inputText << std::endl;
+        // Print the encrypted/decrypted text to the screen
+        std::cout << outputText << std::endl;
     }
 
     // No requirement to return from main, but we do so for clarity

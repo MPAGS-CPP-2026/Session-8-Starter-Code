@@ -82,7 +82,10 @@ classical ciphers, it is transliterated using the following rules:
 - Digits are translated to their English equivalent words (e.g. '0' -> "ZERO")
 - All other characters (punctuation) are discarded
 
-The results of this transliteration are then output to stdout or to the
+The results of this transliteration are then passed to the cipher.
+At present only the Caesar cipher is supported.
+
+The result of applying the cipher will then be written to stdout or to the
 file supplied with the `-o` option.
 
 ## Source code layout
@@ -96,6 +99,8 @@ file supplied with the `-o` option.
     ├── MPAGSCipher                 Subdirectory for MPAGSCipher library code
     │   ├── ProcessCommandLine.cpp
     │   ├── ProcessCommandLine.hpp
+    │   ├── RunCaesarCipher.cpp
+    │   ├── RunCaesarCipher.hpp
     │   ├── TransformChar.cpp
     │   └── TransformChar.hpp
     ├── README.md                   This file, describes the project
