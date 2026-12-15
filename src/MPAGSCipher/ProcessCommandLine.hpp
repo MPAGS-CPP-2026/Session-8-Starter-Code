@@ -10,20 +10,26 @@
  */
 
 /**
+ * \struct ProgramSettings
+ * \brief Holds all the command-line settings for the program
+ */
+struct ProgramSettings {
+    bool helpRequested{false};
+    bool versionRequested{false};
+    std::string inputFile{""};
+    std::string outputFile{""};
+    std::string cipherKey{""};
+    bool encrypt{true};
+};
+
+/**
  * \brief Processes the command-line arguments and modifies accordingly the program settings
  *
  * \param cmdLineArgs The command-line arguments to be processed
- * \param helpRequested Indicates the presence of the help flag in the arguments
- * \param versionRequested Indicates the presence of the version flag in the arguments
- * \param inputFile Name of the input file
- * \param outputFile Name of the output file
- * \param cipherKey Key to be used in encrypting/decrypting routine
- * \param encrypt Flag indicating the mode in which the cipher should run (encrypt = true, decrypt = false)
+ * \param settings The program settings to be modified
  * \return true if the arguments could be successfully parsed, false otherwise
  */
 bool processCommandLine(const std::vector<std::string>& cmdLineArgs,
-                        bool& helpRequested, bool& versionRequested,
-                        std::string& inputFile, std::string& outputFile,
-                        std::string& cipherKey, bool& encrypt);
+                        ProgramSettings& settings);
 
 #endif    // MPAGSCIPHER_PROCESSCOMMANDLINE_HPP
